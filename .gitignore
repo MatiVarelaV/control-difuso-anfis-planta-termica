@@ -1,0 +1,16 @@
+# MATLAB / Simulink
+slprj/
+*.slxc
+*.asv
+*.autosave
+*.mex*
+codegen/
+
+# Sistema operativo
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editores
+.vscode/
+.idea/

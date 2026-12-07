@@ -1,0 +1,3702 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="36.00" TargetName="MainProgram" TargetType="Program" ContainsContext="true" ExportDate="Wed Oct 14 18:44:04 2026" ExportOptions="References NoRawData L5KData DecoratedData Context Dependencies ForceProtectedEncoding AllProjDocTrans">
+<Controller Use="Context" Name="FLC">
+<DataTypes Use="Context">
+</DataTypes>
+<Tags Use="Context">
+<Tag Name="FT_01" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Flujo de Descarga]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="FV_01" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Carga]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="FV_02" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Descarga]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="FV_03" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Agua caliente]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="LT_01" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Nivel]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="TT_01" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Description>
+<![CDATA[Temperatura]]>
+</Description>
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+</Tags>
+<Programs Use="Context">
+<Program Use="Target" Name="MainProgram" TestEdits="false" MainRoutineName="MainRoutine" Disabled="false" UseAsFolder="false">
+<Tags>
+<Tag Name="alfa_c" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="alfa_f" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="alfa_n" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="alfa_t" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="betan_c" TagType="Base" DataType="REAL" Dimensions="3" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0.00000000e+000,0.00000000e+000,0.00000000e+000]]]>
+</Data>
+<Data Format="Decorated">
+<Array DataType="REAL" Dimensions="3" Radix="Float">
+<Element Index="[0]" Value="0.0"/>
+<Element Index="[1]" Value="0.0"/>
+<Element Index="[2]" Value="0.0"/>
+</Array>
+</Data>
+</Tag>
+<Tag Name="betan_f" TagType="Base" DataType="REAL" Dimensions="3" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0.00000000e+000,0.00000000e+000,0.00000000e+000]]]>
+</Data>
+<Data Format="Decorated">
+<Array DataType="REAL" Dimensions="3" Radix="Float">
+<Element Index="[0]" Value="0.0"/>
+<Element Index="[1]" Value="0.0"/>
+<Element Index="[2]" Value="0.0"/>
+</Array>
+</Data>
+</Tag>
+<Tag Name="betan_n" TagType="Base" DataType="REAL" Dimensions="3" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0.00000000e+000,0.00000000e+000,0.00000000e+000]]]>
+</Data>
+<Data Format="Decorated">
+<Array DataType="REAL" Dimensions="3" Radix="Float">
+<Element Index="[0]" Value="0.0"/>
+<Element Index="[1]" Value="0.0"/>
+<Element Index="[2]" Value="0.0"/>
+</Array>
+</Data>
+</Tag>
+<Tag Name="betan_t" TagType="Base" DataType="REAL" Dimensions="3" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0.00000000e+000,0.00000000e+000,0.00000000e+000]]]>
+</Data>
+<Data Format="Decorated">
+<Array DataType="REAL" Dimensions="3" Radix="Float">
+<Element Index="[0]" Value="0.0"/>
+<Element Index="[1]" Value="0.0"/>
+<Element Index="[2]" Value="0.0"/>
+</Array>
+</Data>
+</Tag>
+<Tag Name="beta_c" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="beta_f" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="beta_n" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="beta_t" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="b_01" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="b_02" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="dekn_c" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="dekn_f" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="dekn_n" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="dekn_t" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="dek_c" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="dek_f" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="dek_n" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="dek_t" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="duk_c" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="duk_f" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="duk_ff_n" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="duk_ff_t" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="duk_n" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="duk_t" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="dumaxn_f" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="dumaxn_n" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="dumaxn_t" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="dumax_f" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="dumax_n" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="dumax_t" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="ekn_c" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="ekn_f" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="ekn_n" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="ekn_t" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="ek_c" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="ek_f" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="ek_n" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="ek_t" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="gs_f" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="g_t" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="i_c" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="i_f" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="i_n" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="i_t" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="j_c" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="j_f" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="j_n" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="j_t" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Kde_c" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="Kde_f" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="Kde_n" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="Kde_t" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="Ke_c" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="Ke_f" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="Ke_n" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="Ke_t" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="kff_n" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="kff_t" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="Ku_c" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="Ku_f" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="Ku_n" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="Ku_t" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="k_c" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="k_f" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="k_n" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="k_t" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="mu_dek_c" TagType="Base" DataType="REAL" Dimensions="5" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000]]]>
+</Data>
+<Data Format="Decorated">
+<Array DataType="REAL" Dimensions="5" Radix="Float">
+<Element Index="[0]" Value="0.0"/>
+<Element Index="[1]" Value="0.0"/>
+<Element Index="[2]" Value="0.0"/>
+<Element Index="[3]" Value="0.0"/>
+<Element Index="[4]" Value="0.0"/>
+</Array>
+</Data>
+</Tag>
+<Tag Name="mu_dek_f" TagType="Base" DataType="REAL" Dimensions="3" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0.00000000e+000,0.00000000e+000,0.00000000e+000]]]>
+</Data>
+<Data Format="Decorated">
+<Array DataType="REAL" Dimensions="3" Radix="Float">
+<Element Index="[0]" Value="0.0"/>
+<Element Index="[1]" Value="0.0"/>
+<Element Index="[2]" Value="0.0"/>
+</Array>
+</Data>
+</Tag>
+<Tag Name="mu_dek_n" TagType="Base" DataType="REAL" Dimensions="5" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000]]]>
+</Data>
+<Data Format="Decorated">
+<Array DataType="REAL" Dimensions="5" Radix="Float">
+<Element Index="[0]" Value="0.0"/>
+<Element Index="[1]" Value="0.0"/>
+<Element Index="[2]" Value="0.0"/>
+<Element Index="[3]" Value="0.0"/>
+<Element Index="[4]" Value="0.0"/>
+</Array>
+</Data>
+</Tag>
+<Tag Name="mu_dek_t" TagType="Base" DataType="REAL" Dimensions="5" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000]]]>
+</Data>
+<Data Format="Decorated">
+<Array DataType="REAL" Dimensions="5" Radix="Float">
+<Element Index="[0]" Value="0.0"/>
+<Element Index="[1]" Value="0.0"/>
+<Element Index="[2]" Value="0.0"/>
+<Element Index="[3]" Value="0.0"/>
+<Element Index="[4]" Value="0.0"/>
+</Array>
+</Data>
+</Tag>
+<Tag Name="mu_ek_c" TagType="Base" DataType="REAL" Dimensions="5" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000]]]>
+</Data>
+<Data Format="Decorated">
+<Array DataType="REAL" Dimensions="5" Radix="Float">
+<Element Index="[0]" Value="0.0"/>
+<Element Index="[1]" Value="0.0"/>
+<Element Index="[2]" Value="0.0"/>
+<Element Index="[3]" Value="0.0"/>
+<Element Index="[4]" Value="0.0"/>
+</Array>
+</Data>
+</Tag>
+<Tag Name="mu_ek_f" TagType="Base" DataType="REAL" Dimensions="3" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0.00000000e+000,0.00000000e+000,0.00000000e+000]]]>
+</Data>
+<Data Format="Decorated">
+<Array DataType="REAL" Dimensions="3" Radix="Float">
+<Element Index="[0]" Value="0.0"/>
+<Element Index="[1]" Value="0.0"/>
+<Element Index="[2]" Value="0.0"/>
+</Array>
+</Data>
+</Tag>
+<Tag Name="mu_ek_n" TagType="Base" DataType="REAL" Dimensions="5" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000]]]>
+</Data>
+<Data Format="Decorated">
+<Array DataType="REAL" Dimensions="5" Radix="Float">
+<Element Index="[0]" Value="0.0"/>
+<Element Index="[1]" Value="0.0"/>
+<Element Index="[2]" Value="0.0"/>
+<Element Index="[3]" Value="0.0"/>
+<Element Index="[4]" Value="0.0"/>
+</Array>
+</Data>
+</Tag>
+<Tag Name="mu_ek_t" TagType="Base" DataType="REAL" Dimensions="5" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000,0.00000000e+000]]]>
+</Data>
+<Data Format="Decorated">
+<Array DataType="REAL" Dimensions="5" Radix="Float">
+<Element Index="[0]" Value="0.0"/>
+<Element Index="[1]" Value="0.0"/>
+<Element Index="[2]" Value="0.0"/>
+<Element Index="[3]" Value="0.0"/>
+<Element Index="[4]" Value="0.0"/>
+</Array>
+</Data>
+</Tag>
+<Tag Name="mu_ff_n" TagType="Base" DataType="REAL" Dimensions="3" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0.00000000e+000,0.00000000e+000,0.00000000e+000]]]>
+</Data>
+<Data Format="Decorated">
+<Array DataType="REAL" Dimensions="3" Radix="Float">
+<Element Index="[0]" Value="0.0"/>
+<Element Index="[1]" Value="0.0"/>
+<Element Index="[2]" Value="0.0"/>
+</Array>
+</Data>
+</Tag>
+<Tag Name="mu_ff_t" TagType="Base" DataType="REAL" Dimensions="3" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0.00000000e+000,0.00000000e+000,0.00000000e+000]]]>
+</Data>
+<Data Format="Decorated">
+<Array DataType="REAL" Dimensions="3" Radix="Float">
+<Element Index="[0]" Value="0.0"/>
+<Element Index="[1]" Value="0.0"/>
+<Element Index="[2]" Value="0.0"/>
+</Array>
+</Data>
+</Tag>
+<Tag Name="mu_g_t" TagType="Base" DataType="REAL" Dimensions="3" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0.00000000e+000,0.00000000e+000,0.00000000e+000]]]>
+</Data>
+<Data Format="Decorated">
+<Array DataType="REAL" Dimensions="3" Radix="Float">
+<Element Index="[0]" Value="0.0"/>
+<Element Index="[1]" Value="0.0"/>
+<Element Index="[2]" Value="0.0"/>
+</Array>
+</Data>
+</Tag>
+<Tag Name="M_01" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="nbde_c" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="nbde_f" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="nbde_n" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="nbde_t" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="nbe_c" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="nbe_f" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="nbe_n" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="nbe_t" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="Pulso_Muestreo" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Pulso_Muestreo_f" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Pulso_Muestreo_t" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="sg_t" TagType="Base" DataType="REAL" Dimensions="3" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0.00000000e+000,0.00000000e+000,0.00000000e+000]]]>
+</Data>
+<Data Format="Decorated">
+<Array DataType="REAL" Dimensions="3" Radix="Float">
+<Element Index="[0]" Value="0.0"/>
+<Element Index="[1]" Value="0.0"/>
+<Element Index="[2]" Value="0.0"/>
+</Array>
+</Data>
+</Tag>
+<Tag Name="SP_f" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="SP_n" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="SP_t" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="START_b_01" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="START_b_02" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="START_m_01" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="STOP_b_01" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="STOP_b_02" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="STOP_m_01" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="sw_am_f" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="sw_am_n" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="sw_am_t" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="sw_ci" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[1]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="1"/>
+</Data>
+</Tag>
+<Tag Name="sw_ff_n" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="sw_ff_t" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="sw_filtro_n" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="sw_gs_f" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="sw_g_t" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="sw_parada" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="sw_seguridad" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="sw_st_f" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="sw_st_n" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="sw_st_t" TagType="Base" DataType="BOOL" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="BOOL" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="s_n" TagType="Base" DataType="REAL" Dimensions="3" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0.00000000e+000,0.00000000e+000,0.00000000e+000]]]>
+</Data>
+<Data Format="Decorated">
+<Array DataType="REAL" Dimensions="3" Radix="Float">
+<Element Index="[0]" Value="0.0"/>
+<Element Index="[1]" Value="0.0"/>
+<Element Index="[2]" Value="0.0"/>
+</Array>
+</Data>
+</Tag>
+<Tag Name="s_t" TagType="Base" DataType="REAL" Dimensions="3" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[0.00000000e+000,0.00000000e+000,0.00000000e+000]]]>
+</Data>
+<Data Format="Decorated">
+<Array DataType="REAL" Dimensions="3" Radix="Float">
+<Element Index="[0]" Value="0.0"/>
+<Element Index="[1]" Value="0.0"/>
+<Element Index="[2]" Value="0.0"/>
+</Array>
+</Data>
+</Tag>
+<Tag Name="tau_c" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="tau_f" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="tau_filtro_n" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="tau_n" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="tau_t" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="Timer_Muestreo" TagType="Base" DataType="FBD_TIMER" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[1,0,0,0,0,0,0,0,0,4,0,0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="FBD_TIMER">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="TimerEnable" DataType="BOOL" Value="0"/>
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Reset" DataType="BOOL" Value="0"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Status" DataType="DINT" Radix="Hex" Value="16#0000_0000"/>
+<DataValueMember Name="InstructFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="PresetInv" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</Tag>
+<Tag Name="Timer_Muestreo_f" TagType="Base" DataType="FBD_TIMER" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[1,0,0,0,0,0,0,0,0,4,0,0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="FBD_TIMER">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="TimerEnable" DataType="BOOL" Value="0"/>
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Reset" DataType="BOOL" Value="0"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Status" DataType="DINT" Radix="Hex" Value="16#0000_0000"/>
+<DataValueMember Name="InstructFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="PresetInv" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</Tag>
+<Tag Name="Timer_Muestreo_t" TagType="Base" DataType="FBD_TIMER" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[[1,0,0,0,0,0,0,0,0,4,0,0]]]>
+</Data>
+<Data Format="Decorated">
+<Structure DataType="FBD_TIMER">
+<DataValueMember Name="EnableIn" DataType="BOOL" Value="1"/>
+<DataValueMember Name="TimerEnable" DataType="BOOL" Value="0"/>
+<DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="Reset" DataType="BOOL" Value="0"/>
+<DataValueMember Name="EnableOut" DataType="BOOL" Value="0"/>
+<DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/>
+<DataValueMember Name="EN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="TT" DataType="BOOL" Value="0"/>
+<DataValueMember Name="DN" DataType="BOOL" Value="0"/>
+<DataValueMember Name="Status" DataType="DINT" Radix="Hex" Value="16#0000_0000"/>
+<DataValueMember Name="InstructFault" DataType="BOOL" Value="0"/>
+<DataValueMember Name="PresetInv" DataType="BOOL" Value="0"/>
+</Structure>
+</Data>
+</Tag>
+<Tag Name="Tm_Activo_ms" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Tm_Activo_ms_f" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Tm_Activo_ms_t" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Tm_f" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="Tm_HMI" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Tm_HMI_f" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Tm_HMI_t" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Tm_ms" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Tm_n" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="Tm_Pedido" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Tm_Pedido_f" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Tm_Pedido_t" TagType="Base" DataType="DINT" Radix="Decimal" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="DINT" Radix="Decimal" Value="0"/>
+</Data>
+</Tag>
+<Tag Name="Tm_t" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="uk1ff_n" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="uk1ff_t" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="uk1_f" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="uk1_n" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="uk1_t" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="ukff_n" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="ukff_t" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="umax_f" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="umax_n" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="umax_t" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="umin_f" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="umin_n" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="umin_t" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="yk1_c" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="yk1_f" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="yk1_n" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="yk1_t" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="yk_n" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="z_c" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="z_f" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="z_n" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+<Tag Name="z_t" TagType="Base" DataType="REAL" Radix="Float" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K">
+<![CDATA[0.00000000e+000]]>
+</Data>
+<Data Format="Decorated">
+<DataValue DataType="REAL" Radix="Float" Value="0.0"/>
+</Data>
+</Tag>
+</Tags>
+<Routines>
+<Routine Name="CI" Type="ST">
+<STContent>
+<Line Number="0">
+<![CDATA[//SEGURIDAD]]>
+</Line>
+<Line Number="1">
+<![CDATA[sw_seguridad := 0;]]>
+</Line>
+<Line Number="2">
+<![CDATA[]]>
+</Line>
+<Line Number="3">
+<![CDATA[//TIEMPOS DE MUESTREO]]>
+</Line>
+<Line Number="4">
+<![CDATA[Tm_ms := 100; //Tiempo de muestreo del programa]]>
+</Line>
+<Line Number="5">
+<![CDATA[Tm_HMI_f := 100; //Tiempo de muestreo inicial lazo flujo 100ms]]>
+</Line>
+<Line Number="6">
+<![CDATA[Tm_HMI := 500; //Tiempo de muestreo inicial lazo nivel 500ms]]>
+</Line>
+<Line Number="7">
+<![CDATA[Tm_HMI_t := 1000; //Tiempo de muestreo inicial lazo temperatura 1s]]>
+</Line>
+<Line Number="8">
+<![CDATA[]]>
+</Line>
+<Line Number="9">
+<![CDATA[//FLUJO]]>
+</Line>
+<Line Number="10">
+<![CDATA[nbe_f := 0.1;]]>
+</Line>
+<Line Number="11">
+<![CDATA[nbde_f := 1;      // [pp/s]]]>
+</Line>
+<Line Number="12">
+<![CDATA[Ke_f := 0.05;     // [1/pp]  ]]>
+</Line>
+<Line Number="13">
+<![CDATA[Kde_f := 0.0134;  // [s/pp]  ]]>
+</Line>
+<Line Number="14">
+<![CDATA[Ku_f := 34.4;     // [pp/s]  ]]>
+</Line>
+<Line Number="15">
+<![CDATA[tau_f := 0.1;     // [s]     ]]>
+</Line>
+<Line Number="16">
+<![CDATA[dumax_f := 2;   // [pp/s] ]]>
+</Line>
+<Line Number="17">
+<![CDATA[umax_f := 100;]]>
+</Line>
+<Line Number="18">
+<![CDATA[umin_f := 0;]]>
+</Line>
+<Line Number="19">
+<![CDATA[sw_am_f := 0;]]>
+</Line>
+<Line Number="20">
+<![CDATA[sw_st_f := 1;]]>
+</Line>
+<Line Number="21">
+<![CDATA[sw_gs_f := 1;]]>
+</Line>
+<Line Number="22">
+<![CDATA[yk1_f := FT_01;]]>
+</Line>
+<Line Number="23">
+<![CDATA[uk1_f := FV_02;]]>
+</Line>
+<Line Number="24">
+<![CDATA[]]>
+</Line>
+<Line Number="25">
+<![CDATA[//NIVEL]]>
+</Line>
+<Line Number="26">
+<![CDATA[sw_filtro_n := 1;]]>
+</Line>
+<Line Number="27">
+<![CDATA[tau_filtro_n := 2; // [s]]]>
+</Line>
+<Line Number="28">
+<![CDATA[nbe_n := 0.1;     // [pp]]]>
+</Line>
+<Line Number="29">
+<![CDATA[nbde_n := 0.02;   // [pp/s]]]>
+</Line>
+<Line Number="30">
+<![CDATA[Ke_n := 0.035;    // [1/pp]]]>
+</Line>
+<Line Number="31">
+<![CDATA[Kde_n := 1.75;    // [s/pp]]]>
+</Line>
+<Line Number="32">
+<![CDATA[Ku_n := 0.5;      // [pp/s]]]>
+</Line>
+<Line Number="33">
+<![CDATA[tau_n := 0;       // [s] la medicion ya viene filtrada]]>
+</Line>
+<Line Number="34">
+<![CDATA[dumax_n := 2;     // [pp/s]]]>
+</Line>
+<Line Number="35">
+<![CDATA[umax_n := 100;]]>
+</Line>
+<Line Number="36">
+<![CDATA[umin_n := 0;]]>
+</Line>
+<Line Number="37">
+<![CDATA[sw_am_n := 0;]]>
+</Line>
+<Line Number="38">
+<![CDATA[sw_st_n := 1;]]>
+</Line>
+<Line Number="39">
+<![CDATA[yk1_n := LT_01;]]>
+</Line>
+<Line Number="40">
+<![CDATA[uk1_n := FV_01;]]>
+</Line>
+<Line Number="41">
+<![CDATA[yk_n := LT_01;]]>
+</Line>
+<Line Number="42">
+<![CDATA[]]>
+</Line>
+<Line Number="43">
+<![CDATA[//TEMPERATURA]]>
+</Line>
+<Line Number="44">
+<![CDATA[nbe_t := 0.1;     // [C]]]>
+</Line>
+<Line Number="45">
+<![CDATA[nbde_t := 0.02;   // [C/s]]]>
+</Line>
+<Line Number="46">
+<![CDATA[Ke_t := 0.07;     // [1/C]]]>
+</Line>
+<Line Number="47">
+<![CDATA[Kde_t := 5;    // [s/C]]]>
+</Line>
+<Line Number="48">
+<![CDATA[Ku_t := 0.11;     // [pp/s]]]>
+</Line>
+<Line Number="49">
+<![CDATA[tau_t := 1;     // [s]]]>
+</Line>
+<Line Number="50">
+<![CDATA[dumax_t := 2;     // [pp/s]]]>
+</Line>
+<Line Number="51">
+<![CDATA[umax_t := 100;]]>
+</Line>
+<Line Number="52">
+<![CDATA[umin_t := 0;]]>
+</Line>
+<Line Number="53">
+<![CDATA[sw_am_t := 0;]]>
+</Line>
+<Line Number="54">
+<![CDATA[sw_st_t := 1;]]>
+</Line>
+<Line Number="55">
+<![CDATA[yk1_t := TT_01;]]>
+</Line>
+<Line Number="56">
+<![CDATA[uk1_t := FV_03;]]>
+</Line>
+<Line Number="57">
+<![CDATA[]]>
+</Line>
+<Line Number="58">
+<![CDATA[//COMPENSADOR NIVEL ]]>
+</Line>
+<Line Number="59">
+<![CDATA[nbe_c := 0.1;]]>
+</Line>
+<Line Number="60">
+<![CDATA[nbde_c := 0.02;]]>
+</Line>
+<Line Number="61">
+<![CDATA[Ke_c := 0.035;]]>
+</Line>
+<Line Number="62">
+<![CDATA[Kde_c := 1.75;]]>
+</Line>
+<Line Number="63">
+<![CDATA[Ku_c := 0.375;     ]]>
+</Line>
+<Line Number="64">
+<![CDATA[tau_c := 0;]]>
+</Line>
+<Line Number="65">
+<![CDATA[yk1_c := LT_01;]]>
+</Line>
+<Line Number="66">
+<![CDATA[]]>
+</Line>
+<Line Number="67">
+<![CDATA[//FF nivel]]>
+</Line>
+<Line Number="68">
+<![CDATA[s_n[0] := 14.737;]]>
+</Line>
+<Line Number="69">
+<![CDATA[s_n[1] := 23.795;]]>
+</Line>
+<Line Number="70">
+<![CDATA[s_n[2] := 51.939;]]>
+</Line>
+<Line Number="71">
+<![CDATA[kff_n := 1;]]>
+</Line>
+<Line Number="72">
+<![CDATA[sw_ff_n := 0;]]>
+</Line>
+<Line Number="73">
+<![CDATA[]]>
+</Line>
+<Line Number="74">
+<![CDATA[//FF temperatura ]]>
+</Line>
+<Line Number="75">
+<![CDATA[s_t[0] := 10.599;]]>
+</Line>
+<Line Number="76">
+<![CDATA[s_t[1] := 16.353;]]>
+</Line>
+<Line Number="77">
+<![CDATA[s_t[2] := 37.084;]]>
+</Line>
+<Line Number="78">
+<![CDATA[kff_t := 1;]]>
+</Line>
+<Line Number="79">
+<![CDATA[sw_ff_t := 0;]]>
+</Line>
+<Line Number="80">
+<![CDATA[]]>
+</Line>
+<Line Number="81">
+<![CDATA[//FF TEMPERATURA de ganancia (volumen = nivel + 45)]]>
+</Line>
+<Line Number="82">
+<![CDATA[sg_t[0] := 0.579;     // N = 10 %]]>
+</Line>
+<Line Number="83">
+<![CDATA[sg_t[1] := 1.0;       // N = 50 %]]>
+</Line>
+<Line Number="84">
+<![CDATA[sg_t[2] := 1.421;     // N = 90 %]]>
+</Line>
+<Line Number="85">
+<![CDATA[sw_g_t := 0;]]>
+</Line>
+<Line Number="86">
+<![CDATA[g_t := 1.0;]]>
+</Line>
+<Line Number="87">
+<![CDATA[]]>
+</Line>
+<Line Number="88">
+<![CDATA[//Apagado]]>
+</Line>
+<Line Number="89">
+<![CDATA[sw_ci := 0;]]>
+</Line>
+</STContent>
+</Routine>
+<Routine Name="FF_LT" Type="ST">
+<STContent>
+<Line Number="0">
+<![CDATA[mu_ff_n[0] := (50.0 - FT_01) / 50.0;]]>
+</Line>
+<Line Number="1">
+<![CDATA[mu_ff_n[1] := 1.0 - ABS(FT_01 - 50.0) / 50.0;]]>
+</Line>
+<Line Number="2">
+<![CDATA[mu_ff_n[2] := (FT_01 - 50.0) / 50.0;]]>
+</Line>
+<Line Number="3">
+<![CDATA[]]>
+</Line>
+<Line Number="4">
+<![CDATA[FOR i_n := 0 TO 2 DO]]>
+</Line>
+<Line Number="5">
+<![CDATA[    IF mu_ff_n[i_n] < 0.0 THEN mu_ff_n[i_n] := 0.0; ELSIF mu_ff_n[i_n] > 1.0 THEN mu_ff_n[i_n] := 1.0; END_IF;]]>
+</Line>
+<Line Number="6">
+<![CDATA[END_FOR;]]>
+</Line>
+<Line Number="7">
+<![CDATA[]]>
+</Line>
+<Line Number="8">
+<![CDATA[IF (mu_ff_n[0] + mu_ff_n[1] + mu_ff_n[2]) > 0.0 THEN]]>
+</Line>
+<Line Number="9">
+<![CDATA[	ukff_n := (mu_ff_n[0] * s_n[0] + mu_ff_n[1] * s_n[1] + mu_ff_n[2] * s_n[2]) / (mu_ff_n[0] + mu_ff_n[1] + mu_ff_n[2]);]]>
+</Line>
+<Line Number="10">
+<![CDATA[ELSE]]>
+</Line>
+<Line Number="11">
+<![CDATA[	ukff_n := uk1ff_n;]]>
+</Line>
+<Line Number="12">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="13">
+<![CDATA[]]>
+</Line>
+<Line Number="14">
+<![CDATA[IF sw_ff_n AND sw_am_n THEN]]>
+</Line>
+<Line Number="15">
+<![CDATA[    duk_ff_n := kff_n * (ukff_n - uk1ff_n);]]>
+</Line>
+<Line Number="16">
+<![CDATA[ELSE]]>
+</Line>
+<Line Number="17">
+<![CDATA[    duk_ff_n := 0.0;]]>
+</Line>
+<Line Number="18">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="19">
+<![CDATA[uk1ff_n := ukff_n;]]>
+</Line>
+</STContent>
+</Routine>
+<Routine Name="FF_TT" Type="ST">
+<STContent>
+<Line Number="0">
+<![CDATA[// FF aditivo: compensa el agua fria que mete el FF de nivel]]>
+</Line>
+<Line Number="1">
+<![CDATA[mu_ff_t[0] := (50.0 - FT_01) / 50.0;]]>
+</Line>
+<Line Number="2">
+<![CDATA[mu_ff_t[1] := 1.0 - ABS(FT_01 - 50.0) / 50.0;]]>
+</Line>
+<Line Number="3">
+<![CDATA[mu_ff_t[2] := (FT_01 - 50.0) / 50.0;]]>
+</Line>
+<Line Number="4">
+<![CDATA[]]>
+</Line>
+<Line Number="5">
+<![CDATA[// FF de ganancia: inercia termica segun el volumen]]>
+</Line>
+<Line Number="6">
+<![CDATA[mu_g_t[0] := (50.0 - yk_n) / 40.0;]]>
+</Line>
+<Line Number="7">
+<![CDATA[mu_g_t[1] := 1.0 - ABS(yk_n - 50.0) / 40.0;]]>
+</Line>
+<Line Number="8">
+<![CDATA[mu_g_t[2] := (yk_n - 50.0) / 40.0;]]>
+</Line>
+<Line Number="9">
+<![CDATA[]]>
+</Line>
+<Line Number="10">
+<![CDATA[FOR i_t := 0 TO 2 DO]]>
+</Line>
+<Line Number="11">
+<![CDATA[    IF mu_ff_t[i_t] < 0.0 THEN mu_ff_t[i_t] := 0.0; ELSIF mu_ff_t[i_t] > 1.0 THEN mu_ff_t[i_t] := 1.0; END_IF;]]>
+</Line>
+<Line Number="12">
+<![CDATA[    IF mu_g_t[i_t] < 0.0 THEN mu_g_t[i_t] := 0.0; ELSIF mu_g_t[i_t] > 1.0 THEN mu_g_t[i_t] := 1.0; END_IF;]]>
+</Line>
+<Line Number="13">
+<![CDATA[END_FOR;]]>
+</Line>
+<Line Number="14">
+<![CDATA[]]>
+</Line>
+<Line Number="15">
+<![CDATA[IF (mu_ff_t[0] + mu_ff_t[1] + mu_ff_t[2]) > 0.0 THEN]]>
+</Line>
+<Line Number="16">
+<![CDATA[	ukff_t := (mu_ff_t[0] * s_t[0] + mu_ff_t[1] * s_t[1] + mu_ff_t[2] * s_t[2]) / (mu_ff_t[0] + mu_ff_t[1] + mu_ff_t[2]);]]>
+</Line>
+<Line Number="17">
+<![CDATA[ELSE]]>
+</Line>
+<Line Number="18">
+<![CDATA[	ukff_t := uk1ff_t;]]>
+</Line>
+<Line Number="19">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="20">
+<![CDATA[]]>
+</Line>
+<Line Number="21">
+<![CDATA[IF sw_ff_t AND sw_ff_n AND sw_am_n AND sw_am_t THEN]]>
+</Line>
+<Line Number="22">
+<![CDATA[    duk_ff_t := kff_n * kff_t * (ukff_t - uk1ff_t);]]>
+</Line>
+<Line Number="23">
+<![CDATA[ELSE]]>
+</Line>
+<Line Number="24">
+<![CDATA[    duk_ff_t := 0.0;]]>
+</Line>
+<Line Number="25">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="26">
+<![CDATA[]]>
+</Line>
+<Line Number="27">
+<![CDATA[uk1ff_t := ukff_t;]]>
+</Line>
+<Line Number="28">
+<![CDATA[]]>
+</Line>
+<Line Number="29">
+<![CDATA[IF sw_g_t AND (mu_g_t[0] + mu_g_t[1] + mu_g_t[2]) > 0.0 THEN]]>
+</Line>
+<Line Number="30">
+<![CDATA[	g_t := (mu_g_t[0] * sg_t[0] + mu_g_t[1] * sg_t[1] + mu_g_t[2] * sg_t[2]) / (mu_g_t[0] + mu_g_t[1] + mu_g_t[2]);]]>
+</Line>
+<Line Number="31">
+<![CDATA[ELSE]]>
+</Line>
+<Line Number="32">
+<![CDATA[	g_t := 1.0;]]>
+</Line>
+<Line Number="33">
+<![CDATA[END_IF;]]>
+</Line>
+</STContent>
+</Routine>
+<Routine Name="FLC_FT_01" Type="ST">
+<STContent>
+<Line Number="0">
+<![CDATA[ek_f := SP_f - FT_01;]]>
+</Line>
+<Line Number="1">
+<![CDATA[dek_f := (tau_f * dek_f + yk1_f - FT_01) / (tau_f + Tm_f);   ]]>
+</Line>
+<Line Number="2">
+<![CDATA[]]>
+</Line>
+<Line Number="3">
+<![CDATA[IF abs(ek_f) < nbe_f THEN]]>
+</Line>
+<Line Number="4">
+<![CDATA[	ek_f := 0;]]>
+</Line>
+<Line Number="5">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="6">
+<![CDATA[]]>
+</Line>
+<Line Number="7">
+<![CDATA[ekn_f := Ke_f * ek_f;]]>
+</Line>
+<Line Number="8">
+<![CDATA[]]>
+</Line>
+<Line Number="9">
+<![CDATA[IF abs(dek_f) < nbde_f THEN]]>
+</Line>
+<Line Number="10">
+<![CDATA[	dekn_f := 0;]]>
+</Line>
+<Line Number="11">
+<![CDATA[ELSE]]>
+</Line>
+<Line Number="12">
+<![CDATA[	dekn_f := Kde_f * dek_f;]]>
+</Line>
+<Line Number="13">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="14">
+<![CDATA[]]>
+</Line>
+<Line Number="15">
+<![CDATA[IF ekn_f > 1.0 THEN]]>
+</Line>
+<Line Number="16">
+<![CDATA[    ekn_f := 1.0;]]>
+</Line>
+<Line Number="17">
+<![CDATA[ELSIF ekn_f < -1.0 THEN]]>
+</Line>
+<Line Number="18">
+<![CDATA[    ekn_f := -1.0;]]>
+</Line>
+<Line Number="19">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="20">
+<![CDATA[]]>
+</Line>
+<Line Number="21">
+<![CDATA[IF dekn_f > 1.0 THEN]]>
+</Line>
+<Line Number="22">
+<![CDATA[    dekn_f := 1.0;]]>
+</Line>
+<Line Number="23">
+<![CDATA[ELSIF dekn_f < -1.0 THEN]]>
+</Line>
+<Line Number="24">
+<![CDATA[    dekn_f := -1.0;]]>
+</Line>
+<Line Number="25">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="26">
+<![CDATA[]]>
+</Line>
+<Line Number="27">
+<![CDATA[mu_ek_f[0] := -ekn_f;]]>
+</Line>
+<Line Number="28">
+<![CDATA[mu_ek_f[1] := 1.0 - ABS(ekn_f);]]>
+</Line>
+<Line Number="29">
+<![CDATA[mu_ek_f[2] := ekn_f;]]>
+</Line>
+<Line Number="30">
+<![CDATA[]]>
+</Line>
+<Line Number="31">
+<![CDATA[mu_dek_f[0] := -dekn_f;]]>
+</Line>
+<Line Number="32">
+<![CDATA[mu_dek_f[1] := 1.0 - ABS(dekn_f);]]>
+</Line>
+<Line Number="33">
+<![CDATA[mu_dek_f[2] := dekn_f;]]>
+</Line>
+<Line Number="34">
+<![CDATA[]]>
+</Line>
+<Line Number="35">
+<![CDATA[FOR i_f := 0 TO 2 DO]]>
+</Line>
+<Line Number="36">
+<![CDATA[    IF mu_ek_f[i_f] < 0.0 THEN mu_ek_f[i_f] := 0.0; END_IF;]]>
+</Line>
+<Line Number="37">
+<![CDATA[    IF mu_dek_f[i_f] < 0.0 THEN mu_dek_f[i_f] := 0.0; END_IF;]]>
+</Line>
+<Line Number="38">
+<![CDATA[    betan_f[i_f] := 0.0;]]>
+</Line>
+<Line Number="39">
+<![CDATA[END_FOR;]]>
+</Line>
+<Line Number="40">
+<![CDATA[]]>
+</Line>
+<Line Number="41">
+<![CDATA[FOR i_f := 0 TO 2 DO]]>
+</Line>
+<Line Number="42">
+<![CDATA[    FOR j_f := 0 TO 2 DO]]>
+</Line>
+<Line Number="43">
+<![CDATA[        alfa_f := mu_ek_f[i_f];]]>
+</Line>
+<Line Number="44">
+<![CDATA[]]>
+</Line>
+<Line Number="45">
+<![CDATA[        IF mu_dek_f[j_f] < alfa_f THEN]]>
+</Line>
+<Line Number="46">
+<![CDATA[            alfa_f := mu_dek_f[j_f];]]>
+</Line>
+<Line Number="47">
+<![CDATA[        END_IF;]]>
+</Line>
+<Line Number="48">
+<![CDATA[]]>
+</Line>
+<Line Number="49">
+<![CDATA[        IF (i_f + j_f) < 2 THEN]]>
+</Line>
+<Line Number="50">
+<![CDATA[            k_f := 0;]]>
+</Line>
+<Line Number="51">
+<![CDATA[        ELSIF (i_f + j_f) = 2 THEN]]>
+</Line>
+<Line Number="52">
+<![CDATA[            k_f := 1;]]>
+</Line>
+<Line Number="53">
+<![CDATA[        ELSE]]>
+</Line>
+<Line Number="54">
+<![CDATA[            k_f := 2;]]>
+</Line>
+<Line Number="55">
+<![CDATA[        END_IF;]]>
+</Line>
+<Line Number="56">
+<![CDATA[        IF alfa_f > betan_f[k_f] THEN]]>
+</Line>
+<Line Number="57">
+<![CDATA[            betan_f[k_f] := alfa_f;]]>
+</Line>
+<Line Number="58">
+<![CDATA[        END_IF;]]>
+</Line>
+<Line Number="59">
+<![CDATA[    END_FOR;]]>
+</Line>
+<Line Number="60">
+<![CDATA[END_FOR;]]>
+</Line>
+<Line Number="61">
+<![CDATA[]]>
+</Line>
+<Line Number="62">
+<![CDATA[beta_f := betan_f[0] + betan_f[1] + betan_f[2];]]>
+</Line>
+<Line Number="63">
+<![CDATA[]]>
+</Line>
+<Line Number="64">
+<![CDATA[IF beta_f > 0.0 THEN]]>
+</Line>
+<Line Number="65">
+<![CDATA[    z_f := (betan_f[2] - betan_f[0]) / beta_f;]]>
+</Line>
+<Line Number="66">
+<![CDATA[ELSE]]>
+</Line>
+<Line Number="67">
+<![CDATA[    z_f := 0.0;]]>
+</Line>
+<Line Number="68">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="69">
+<![CDATA[]]>
+</Line>
+<Line Number="70">
+<![CDATA[duk_f := Ku_f * Tm_f * z_f * gs_f;      // Ku en pp/s]]>
+</Line>
+<Line Number="71">
+<![CDATA[dumaxn_f := dumax_f * Tm_f;]]>
+</Line>
+<Line Number="72">
+<![CDATA[]]>
+</Line>
+<Line Number="73">
+<![CDATA[IF duk_f > dumaxn_f THEN]]>
+</Line>
+<Line Number="74">
+<![CDATA[    duk_f := dumaxn_f;]]>
+</Line>
+<Line Number="75">
+<![CDATA[ELSIF duk_f < -dumaxn_f THEN]]>
+</Line>
+<Line Number="76">
+<![CDATA[    duk_f := -dumaxn_f;]]>
+</Line>
+<Line Number="77">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="78">
+<![CDATA[]]>
+</Line>
+<Line Number="79">
+<![CDATA[IF sw_am_f THEN]]>
+</Line>
+<Line Number="80">
+<![CDATA[	FV_02 := uk1_f + duk_f;]]>
+</Line>
+<Line Number="81">
+<![CDATA[ELSE ]]>
+</Line>
+<Line Number="82">
+<![CDATA[	IF sw_st_f THEN]]>
+</Line>
+<Line Number="83">
+<![CDATA[		SP_f := FT_01;]]>
+</Line>
+<Line Number="84">
+<![CDATA[	END_IF;]]>
+</Line>
+<Line Number="85">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="86">
+<![CDATA[]]>
+</Line>
+<Line Number="87">
+<![CDATA[IF FV_02 > umax_f THEN]]>
+</Line>
+<Line Number="88">
+<![CDATA[    FV_02 := umax_f;]]>
+</Line>
+<Line Number="89">
+<![CDATA[ELSIF FV_02 < umin_f THEN]]>
+</Line>
+<Line Number="90">
+<![CDATA[    FV_02 := umin_f;]]>
+</Line>
+<Line Number="91">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="92">
+<![CDATA[]]>
+</Line>
+<Line Number="93">
+<![CDATA[yk1_f := FT_01;]]>
+</Line>
+<Line Number="94">
+<![CDATA[uk1_f := FV_02;]]>
+</Line>
+</STContent>
+</Routine>
+<Routine Name="FLC_LT_01" Type="ST">
+<STContent>
+<Line Number="0">
+<![CDATA[ek_n := SP_n - yk_n;]]>
+</Line>
+<Line Number="1">
+<![CDATA[dek_n := (tau_n * dek_n + yk1_n - yk_n) / (tau_n + Tm_n);]]>
+</Line>
+<Line Number="2">
+<![CDATA[]]>
+</Line>
+<Line Number="3">
+<![CDATA[IF abs(ek_n) < nbe_n THEN]]>
+</Line>
+<Line Number="4">
+<![CDATA[	ek_n := 0;]]>
+</Line>
+<Line Number="5">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="6">
+<![CDATA[]]>
+</Line>
+<Line Number="7">
+<![CDATA[ekn_n := Ke_n * ek_n;]]>
+</Line>
+<Line Number="8">
+<![CDATA[]]>
+</Line>
+<Line Number="9">
+<![CDATA[IF abs(dek_n) < nbde_n THEN]]>
+</Line>
+<Line Number="10">
+<![CDATA[	dekn_n := 0;]]>
+</Line>
+<Line Number="11">
+<![CDATA[ELSE]]>
+</Line>
+<Line Number="12">
+<![CDATA[	dekn_n := Kde_n * dek_n;]]>
+</Line>
+<Line Number="13">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="14">
+<![CDATA[]]>
+</Line>
+<Line Number="15">
+<![CDATA[IF ekn_n > 1.0 THEN]]>
+</Line>
+<Line Number="16">
+<![CDATA[    ekn_n := 1.0;]]>
+</Line>
+<Line Number="17">
+<![CDATA[ELSIF ekn_n < -1.0 THEN]]>
+</Line>
+<Line Number="18">
+<![CDATA[    ekn_n := -1.0;]]>
+</Line>
+<Line Number="19">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="20">
+<![CDATA[]]>
+</Line>
+<Line Number="21">
+<![CDATA[IF dekn_n > 1.0 THEN]]>
+</Line>
+<Line Number="22">
+<![CDATA[    dekn_n := 1.0;]]>
+</Line>
+<Line Number="23">
+<![CDATA[ELSIF dekn_n < -1.0 THEN]]>
+</Line>
+<Line Number="24">
+<![CDATA[    dekn_n := -1.0;]]>
+</Line>
+<Line Number="25">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="26">
+<![CDATA[]]>
+</Line>
+<Line Number="27">
+<![CDATA[// NB (hombro desde -0.7), NS (-0.35), Z (0), PS (0.35), PB (hombro desde 0.7)]]>
+</Line>
+<Line Number="28">
+<![CDATA[mu_ek_n[0] := (-ekn_n - 0.35) / 0.35;]]>
+</Line>
+<Line Number="29">
+<![CDATA[mu_ek_n[1] := 1.0 - ABS(ekn_n + 0.35) / 0.35;]]>
+</Line>
+<Line Number="30">
+<![CDATA[mu_ek_n[2] := 1.0 - ABS(ekn_n) / 0.35;]]>
+</Line>
+<Line Number="31">
+<![CDATA[mu_ek_n[3] := 1.0 - ABS(ekn_n - 0.35) / 0.35;]]>
+</Line>
+<Line Number="32">
+<![CDATA[mu_ek_n[4] := (ekn_n - 0.35) / 0.35;]]>
+</Line>
+<Line Number="33">
+<![CDATA[]]>
+</Line>
+<Line Number="34">
+<![CDATA[mu_dek_n[0] := (-dekn_n - 0.35) / 0.35;]]>
+</Line>
+<Line Number="35">
+<![CDATA[mu_dek_n[1] := 1.0 - ABS(dekn_n + 0.35) / 0.35;]]>
+</Line>
+<Line Number="36">
+<![CDATA[mu_dek_n[2] := 1.0 - ABS(dekn_n) / 0.35;]]>
+</Line>
+<Line Number="37">
+<![CDATA[mu_dek_n[3] := 1.0 - ABS(dekn_n - 0.35) / 0.35;]]>
+</Line>
+<Line Number="38">
+<![CDATA[mu_dek_n[4] := (dekn_n - 0.35) / 0.35;]]>
+</Line>
+<Line Number="39">
+<![CDATA[]]>
+</Line>
+<Line Number="40">
+<![CDATA[FOR i_n := 0 TO 4 DO]]>
+</Line>
+<Line Number="41">
+<![CDATA[    IF mu_ek_n[i_n] < 0.0 THEN mu_ek_n[i_n] := 0.0; ELSIF mu_ek_n[i_n] > 1.0 THEN mu_ek_n[i_n] := 1.0; END_IF;]]>
+</Line>
+<Line Number="42">
+<![CDATA[    IF mu_dek_n[i_n] < 0.0 THEN mu_dek_n[i_n] := 0.0; ELSIF mu_dek_n[i_n] > 1.0 THEN mu_dek_n[i_n] := 1.0; END_IF;]]>
+</Line>
+<Line Number="43">
+<![CDATA[END_FOR;]]>
+</Line>
+<Line Number="44">
+<![CDATA[]]>
+</Line>
+<Line Number="45">
+<![CDATA[betan_n[0] := 0.0;]]>
+</Line>
+<Line Number="46">
+<![CDATA[betan_n[1] := 0.0;]]>
+</Line>
+<Line Number="47">
+<![CDATA[betan_n[2] := 0.0;]]>
+</Line>
+<Line Number="48">
+<![CDATA[]]>
+</Line>
+<Line Number="49">
+<![CDATA[FOR i_n := 0 TO 4 DO]]>
+</Line>
+<Line Number="50">
+<![CDATA[    FOR j_n := 0 TO 4 DO]]>
+</Line>
+<Line Number="51">
+<![CDATA[        alfa_n := mu_ek_n[i_n];]]>
+</Line>
+<Line Number="52">
+<![CDATA[]]>
+</Line>
+<Line Number="53">
+<![CDATA[        IF mu_dek_n[j_n] < alfa_n THEN]]>
+</Line>
+<Line Number="54">
+<![CDATA[            alfa_n := mu_dek_n[j_n];]]>
+</Line>
+<Line Number="55">
+<![CDATA[        END_IF;]]>
+</Line>
+<Line Number="56">
+<![CDATA[]]>
+</Line>
+<Line Number="57">
+<![CDATA[        IF (i_n + j_n) < 4 THEN]]>
+</Line>
+<Line Number="58">
+<![CDATA[            k_n := 0;]]>
+</Line>
+<Line Number="59">
+<![CDATA[        ELSIF (i_n + j_n) = 4 THEN]]>
+</Line>
+<Line Number="60">
+<![CDATA[            k_n := 1;]]>
+</Line>
+<Line Number="61">
+<![CDATA[        ELSE]]>
+</Line>
+<Line Number="62">
+<![CDATA[            k_n := 2;]]>
+</Line>
+<Line Number="63">
+<![CDATA[        END_IF;]]>
+</Line>
+<Line Number="64">
+<![CDATA[        IF alfa_n > betan_n[k_n] THEN]]>
+</Line>
+<Line Number="65">
+<![CDATA[            betan_n[k_n] := alfa_n;]]>
+</Line>
+<Line Number="66">
+<![CDATA[        END_IF;]]>
+</Line>
+<Line Number="67">
+<![CDATA[    END_FOR;]]>
+</Line>
+<Line Number="68">
+<![CDATA[END_FOR;]]>
+</Line>
+<Line Number="69">
+<![CDATA[]]>
+</Line>
+<Line Number="70">
+<![CDATA[beta_n := betan_n[0] + betan_n[1] + betan_n[2];]]>
+</Line>
+<Line Number="71">
+<![CDATA[]]>
+</Line>
+<Line Number="72">
+<![CDATA[IF beta_n > 0.0 THEN]]>
+</Line>
+<Line Number="73">
+<![CDATA[    z_n := (betan_n[2] - betan_n[0]) / beta_n;]]>
+</Line>
+<Line Number="74">
+<![CDATA[ELSE]]>
+</Line>
+<Line Number="75">
+<![CDATA[    z_n := 0.0;]]>
+</Line>
+<Line Number="76">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="77">
+<![CDATA[]]>
+</Line>
+<Line Number="78">
+<![CDATA[duk_n := Ku_n * Tm_n * z_n + duk_ff_n;]]>
+</Line>
+<Line Number="79">
+<![CDATA[dumaxn_n := dumax_n * Tm_n;]]>
+</Line>
+<Line Number="80">
+<![CDATA[]]>
+</Line>
+<Line Number="81">
+<![CDATA[IF duk_n > dumaxn_n THEN]]>
+</Line>
+<Line Number="82">
+<![CDATA[    duk_n := dumaxn_n;]]>
+</Line>
+<Line Number="83">
+<![CDATA[ELSIF duk_n < -dumaxn_n THEN]]>
+</Line>
+<Line Number="84">
+<![CDATA[    duk_n := -dumaxn_n;]]>
+</Line>
+<Line Number="85">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="86">
+<![CDATA[]]>
+</Line>
+<Line Number="87">
+<![CDATA[IF sw_am_n THEN]]>
+</Line>
+<Line Number="88">
+<![CDATA[	FV_01 := uk1_n + duk_n;]]>
+</Line>
+<Line Number="89">
+<![CDATA[ELSE ]]>
+</Line>
+<Line Number="90">
+<![CDATA[	IF sw_st_n THEN]]>
+</Line>
+<Line Number="91">
+<![CDATA[		SP_n := yk_n;]]>
+</Line>
+<Line Number="92">
+<![CDATA[	END_IF;]]>
+</Line>
+<Line Number="93">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="94">
+<![CDATA[]]>
+</Line>
+<Line Number="95">
+<![CDATA[IF FV_01 > umax_n THEN]]>
+</Line>
+<Line Number="96">
+<![CDATA[    FV_01 := umax_n;]]>
+</Line>
+<Line Number="97">
+<![CDATA[ELSIF FV_01 < umin_n THEN]]>
+</Line>
+<Line Number="98">
+<![CDATA[    FV_01 := umin_n;]]>
+</Line>
+<Line Number="99">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="100">
+<![CDATA[]]>
+</Line>
+<Line Number="101">
+<![CDATA[yk1_n := yk_n;]]>
+</Line>
+<Line Number="102">
+<![CDATA[uk1_n := FV_01;]]>
+</Line>
+</STContent>
+</Routine>
+<Routine Name="FLC_LT_TT" Type="ST">
+<STContent>
+<Line Number="0">
+<![CDATA[ek_c := SP_n - yk_n;]]>
+</Line>
+<Line Number="1">
+<![CDATA[dek_c := (tau_c * dek_c + yk1_c - yk_n) / (tau_c + Tm_t);]]>
+</Line>
+<Line Number="2">
+<![CDATA[]]>
+</Line>
+<Line Number="3">
+<![CDATA[IF abs(ek_c) < nbe_c THEN]]>
+</Line>
+<Line Number="4">
+<![CDATA[	ek_c := 0;]]>
+</Line>
+<Line Number="5">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="6">
+<![CDATA[]]>
+</Line>
+<Line Number="7">
+<![CDATA[ekn_c := Ke_c * ek_c;]]>
+</Line>
+<Line Number="8">
+<![CDATA[]]>
+</Line>
+<Line Number="9">
+<![CDATA[IF abs(dek_c) < nbde_c THEN]]>
+</Line>
+<Line Number="10">
+<![CDATA[	dekn_c := 0;]]>
+</Line>
+<Line Number="11">
+<![CDATA[ELSE]]>
+</Line>
+<Line Number="12">
+<![CDATA[	dekn_c := Kde_c * dek_c;]]>
+</Line>
+<Line Number="13">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="14">
+<![CDATA[]]>
+</Line>
+<Line Number="15">
+<![CDATA[IF ekn_c > 1.0 THEN]]>
+</Line>
+<Line Number="16">
+<![CDATA[    ekn_c := 1.0;]]>
+</Line>
+<Line Number="17">
+<![CDATA[ELSIF ekn_c < -1.0 THEN]]>
+</Line>
+<Line Number="18">
+<![CDATA[    ekn_c := -1.0;]]>
+</Line>
+<Line Number="19">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="20">
+<![CDATA[]]>
+</Line>
+<Line Number="21">
+<![CDATA[IF dekn_c > 1.0 THEN]]>
+</Line>
+<Line Number="22">
+<![CDATA[    dekn_c := 1.0;]]>
+</Line>
+<Line Number="23">
+<![CDATA[ELSIF dekn_c < -1.0 THEN]]>
+</Line>
+<Line Number="24">
+<![CDATA[    dekn_c := -1.0;]]>
+</Line>
+<Line Number="25">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="26">
+<![CDATA[]]>
+</Line>
+<Line Number="27">
+<![CDATA[// NB (hombro desde -0.7), NS (-0.35), Z (0), PS (0.35), PB (hombro desde 0.7)]]>
+</Line>
+<Line Number="28">
+<![CDATA[mu_ek_c[0] := (-ekn_c - 0.35) / 0.35;]]>
+</Line>
+<Line Number="29">
+<![CDATA[mu_ek_c[1] := 1.0 - ABS(ekn_c + 0.35) / 0.35;]]>
+</Line>
+<Line Number="30">
+<![CDATA[mu_ek_c[2] := 1.0 - ABS(ekn_c) / 0.35;]]>
+</Line>
+<Line Number="31">
+<![CDATA[mu_ek_c[3] := 1.0 - ABS(ekn_c - 0.35) / 0.35;]]>
+</Line>
+<Line Number="32">
+<![CDATA[mu_ek_c[4] := (ekn_c - 0.35) / 0.35;]]>
+</Line>
+<Line Number="33">
+<![CDATA[]]>
+</Line>
+<Line Number="34">
+<![CDATA[mu_dek_c[0] := (-dekn_c - 0.35) / 0.35;]]>
+</Line>
+<Line Number="35">
+<![CDATA[mu_dek_c[1] := 1.0 - ABS(dekn_c + 0.35) / 0.35;]]>
+</Line>
+<Line Number="36">
+<![CDATA[mu_dek_c[2] := 1.0 - ABS(dekn_c) / 0.35;]]>
+</Line>
+<Line Number="37">
+<![CDATA[mu_dek_c[3] := 1.0 - ABS(dekn_c - 0.35) / 0.35;]]>
+</Line>
+<Line Number="38">
+<![CDATA[mu_dek_c[4] := (dekn_c - 0.35) / 0.35;]]>
+</Line>
+<Line Number="39">
+<![CDATA[]]>
+</Line>
+<Line Number="40">
+<![CDATA[FOR i_c := 0 TO 4 DO]]>
+</Line>
+<Line Number="41">
+<![CDATA[    IF mu_ek_c[i_c] < 0.0 THEN mu_ek_c[i_c] := 0.0; ELSIF mu_ek_c[i_c] > 1.0 THEN mu_ek_c[i_c] := 1.0; END_IF;]]>
+</Line>
+<Line Number="42">
+<![CDATA[    IF mu_dek_c[i_c] < 0.0 THEN mu_dek_c[i_c] := 0.0; ELSIF mu_dek_c[i_c] > 1.0 THEN mu_dek_c[i_c] := 1.0; END_IF;]]>
+</Line>
+<Line Number="43">
+<![CDATA[END_FOR;]]>
+</Line>
+<Line Number="44">
+<![CDATA[]]>
+</Line>
+<Line Number="45">
+<![CDATA[betan_c[0] := 0.0;]]>
+</Line>
+<Line Number="46">
+<![CDATA[betan_c[1] := 0.0;]]>
+</Line>
+<Line Number="47">
+<![CDATA[betan_c[2] := 0.0;]]>
+</Line>
+<Line Number="48">
+<![CDATA[]]>
+</Line>
+<Line Number="49">
+<![CDATA[FOR i_c := 0 TO 4 DO]]>
+</Line>
+<Line Number="50">
+<![CDATA[    FOR j_c := 0 TO 4 DO]]>
+</Line>
+<Line Number="51">
+<![CDATA[        alfa_c := mu_ek_c[i_c];]]>
+</Line>
+<Line Number="52">
+<![CDATA[]]>
+</Line>
+<Line Number="53">
+<![CDATA[        IF mu_dek_c[j_c] < alfa_c THEN]]>
+</Line>
+<Line Number="54">
+<![CDATA[            alfa_c := mu_dek_c[j_c];]]>
+</Line>
+<Line Number="55">
+<![CDATA[        END_IF;]]>
+</Line>
+<Line Number="56">
+<![CDATA[]]>
+</Line>
+<Line Number="57">
+<![CDATA[        IF (i_c + j_c) < 4 THEN]]>
+</Line>
+<Line Number="58">
+<![CDATA[            k_c := 0;]]>
+</Line>
+<Line Number="59">
+<![CDATA[        ELSIF (i_c + j_c) = 4 THEN]]>
+</Line>
+<Line Number="60">
+<![CDATA[            k_c := 1;]]>
+</Line>
+<Line Number="61">
+<![CDATA[        ELSE]]>
+</Line>
+<Line Number="62">
+<![CDATA[            k_c := 2;]]>
+</Line>
+<Line Number="63">
+<![CDATA[        END_IF;]]>
+</Line>
+<Line Number="64">
+<![CDATA[        IF alfa_c > betan_c[k_c] THEN]]>
+</Line>
+<Line Number="65">
+<![CDATA[            betan_c[k_c] := alfa_c;]]>
+</Line>
+<Line Number="66">
+<![CDATA[        END_IF;]]>
+</Line>
+<Line Number="67">
+<![CDATA[    END_FOR;]]>
+</Line>
+<Line Number="68">
+<![CDATA[END_FOR;]]>
+</Line>
+<Line Number="69">
+<![CDATA[]]>
+</Line>
+<Line Number="70">
+<![CDATA[beta_c := betan_c[0] + betan_c[1] + betan_c[2];]]>
+</Line>
+<Line Number="71">
+<![CDATA[]]>
+</Line>
+<Line Number="72">
+<![CDATA[IF beta_c > 0.0 THEN]]>
+</Line>
+<Line Number="73">
+<![CDATA[    z_c := (betan_c[2] - betan_c[0]) / beta_c;]]>
+</Line>
+<Line Number="74">
+<![CDATA[ELSE]]>
+</Line>
+<Line Number="75">
+<![CDATA[    z_c := 0.0;]]>
+</Line>
+<Line Number="76">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="77">
+<![CDATA[]]>
+</Line>
+<Line Number="78">
+<![CDATA[IF sw_am_n AND sw_am_t THEN]]>
+</Line>
+<Line Number="79">
+<![CDATA[	duk_c := Ku_c * Tm_t * z_c;]]>
+</Line>
+<Line Number="80">
+<![CDATA[ELSE]]>
+</Line>
+<Line Number="81">
+<![CDATA[	duk_c := 0;]]>
+</Line>
+<Line Number="82">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="83">
+<![CDATA[]]>
+</Line>
+<Line Number="84">
+<![CDATA[yk1_c := yk_n;]]>
+</Line>
+</STContent>
+</Routine>
+<Routine Name="FLC_TT_01" Type="ST">
+<STContent>
+<Line Number="0">
+<![CDATA[ek_t := SP_t - TT_01;]]>
+</Line>
+<Line Number="1">
+<![CDATA[dek_t := (tau_t * dek_t + yk1_t - TT_01) / (tau_t + Tm_t);]]>
+</Line>
+<Line Number="2">
+<![CDATA[]]>
+</Line>
+<Line Number="3">
+<![CDATA[IF abs(ek_t) < nbe_t THEN]]>
+</Line>
+<Line Number="4">
+<![CDATA[	ek_t := 0;]]>
+</Line>
+<Line Number="5">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="6">
+<![CDATA[]]>
+</Line>
+<Line Number="7">
+<![CDATA[ekn_t := Ke_t * ek_t;]]>
+</Line>
+<Line Number="8">
+<![CDATA[]]>
+</Line>
+<Line Number="9">
+<![CDATA[IF abs(dek_t) < nbde_t THEN]]>
+</Line>
+<Line Number="10">
+<![CDATA[	dekn_t := 0;]]>
+</Line>
+<Line Number="11">
+<![CDATA[ELSE]]>
+</Line>
+<Line Number="12">
+<![CDATA[	dekn_t := Kde_t * dek_t;]]>
+</Line>
+<Line Number="13">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="14">
+<![CDATA[]]>
+</Line>
+<Line Number="15">
+<![CDATA[IF ekn_t > 1.0 THEN]]>
+</Line>
+<Line Number="16">
+<![CDATA[    ekn_t := 1.0;]]>
+</Line>
+<Line Number="17">
+<![CDATA[ELSIF ekn_t < -1.0 THEN]]>
+</Line>
+<Line Number="18">
+<![CDATA[    ekn_t := -1.0;]]>
+</Line>
+<Line Number="19">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="20">
+<![CDATA[]]>
+</Line>
+<Line Number="21">
+<![CDATA[IF dekn_t > 1.0 THEN]]>
+</Line>
+<Line Number="22">
+<![CDATA[    dekn_t := 1.0;]]>
+</Line>
+<Line Number="23">
+<![CDATA[ELSIF dekn_t < -1.0 THEN]]>
+</Line>
+<Line Number="24">
+<![CDATA[    dekn_t := -1.0;]]>
+</Line>
+<Line Number="25">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="26">
+<![CDATA[]]>
+</Line>
+<Line Number="27">
+<![CDATA[// NB (hombro desde -0.7), NS (-0.35), Z (0), PS (0.35), PB (hombro desde 0.7)]]>
+</Line>
+<Line Number="28">
+<![CDATA[mu_ek_t[0] := (-ekn_t - 0.35) / 0.35;]]>
+</Line>
+<Line Number="29">
+<![CDATA[mu_ek_t[1] := 1.0 - ABS(ekn_t + 0.35) / 0.35;]]>
+</Line>
+<Line Number="30">
+<![CDATA[mu_ek_t[2] := 1.0 - ABS(ekn_t) / 0.35;]]>
+</Line>
+<Line Number="31">
+<![CDATA[mu_ek_t[3] := 1.0 - ABS(ekn_t - 0.35) / 0.35;]]>
+</Line>
+<Line Number="32">
+<![CDATA[mu_ek_t[4] := (ekn_t - 0.35) / 0.35;]]>
+</Line>
+<Line Number="33">
+<![CDATA[]]>
+</Line>
+<Line Number="34">
+<![CDATA[mu_dek_t[0] := (-dekn_t - 0.35) / 0.35;]]>
+</Line>
+<Line Number="35">
+<![CDATA[mu_dek_t[1] := 1.0 - ABS(dekn_t + 0.35) / 0.35;]]>
+</Line>
+<Line Number="36">
+<![CDATA[mu_dek_t[2] := 1.0 - ABS(dekn_t) / 0.35;]]>
+</Line>
+<Line Number="37">
+<![CDATA[mu_dek_t[3] := 1.0 - ABS(dekn_t - 0.35) / 0.35;]]>
+</Line>
+<Line Number="38">
+<![CDATA[mu_dek_t[4] := (dekn_t - 0.35) / 0.35;]]>
+</Line>
+<Line Number="39">
+<![CDATA[]]>
+</Line>
+<Line Number="40">
+<![CDATA[FOR i_t := 0 TO 4 DO]]>
+</Line>
+<Line Number="41">
+<![CDATA[    IF mu_ek_t[i_t] < 0.0 THEN mu_ek_t[i_t] := 0.0; ELSIF mu_ek_t[i_t] > 1.0 THEN mu_ek_t[i_t] := 1.0; END_IF;]]>
+</Line>
+<Line Number="42">
+<![CDATA[    IF mu_dek_t[i_t] < 0.0 THEN mu_dek_t[i_t] := 0.0; ELSIF mu_dek_t[i_t] > 1.0 THEN mu_dek_t[i_t] := 1.0; END_IF;]]>
+</Line>
+<Line Number="43">
+<![CDATA[END_FOR;]]>
+</Line>
+<Line Number="44">
+<![CDATA[]]>
+</Line>
+<Line Number="45">
+<![CDATA[betan_t[0] := 0.0;]]>
+</Line>
+<Line Number="46">
+<![CDATA[betan_t[1] := 0.0;]]>
+</Line>
+<Line Number="47">
+<![CDATA[betan_t[2] := 0.0;]]>
+</Line>
+<Line Number="48">
+<![CDATA[]]>
+</Line>
+<Line Number="49">
+<![CDATA[FOR i_t := 0 TO 4 DO]]>
+</Line>
+<Line Number="50">
+<![CDATA[    FOR j_t := 0 TO 4 DO]]>
+</Line>
+<Line Number="51">
+<![CDATA[        alfa_t := mu_ek_t[i_t];]]>
+</Line>
+<Line Number="52">
+<![CDATA[]]>
+</Line>
+<Line Number="53">
+<![CDATA[        IF mu_dek_t[j_t] < alfa_t THEN]]>
+</Line>
+<Line Number="54">
+<![CDATA[            alfa_t := mu_dek_t[j_t];]]>
+</Line>
+<Line Number="55">
+<![CDATA[        END_IF;]]>
+</Line>
+<Line Number="56">
+<![CDATA[]]>
+</Line>
+<Line Number="57">
+<![CDATA[        IF (i_t + j_t) < 4 THEN]]>
+</Line>
+<Line Number="58">
+<![CDATA[            k_t := 0;]]>
+</Line>
+<Line Number="59">
+<![CDATA[        ELSIF (i_t + j_t) = 4 THEN]]>
+</Line>
+<Line Number="60">
+<![CDATA[            k_t := 1;]]>
+</Line>
+<Line Number="61">
+<![CDATA[        ELSE]]>
+</Line>
+<Line Number="62">
+<![CDATA[            k_t := 2;]]>
+</Line>
+<Line Number="63">
+<![CDATA[        END_IF;]]>
+</Line>
+<Line Number="64">
+<![CDATA[        IF alfa_t > betan_t[k_t] THEN]]>
+</Line>
+<Line Number="65">
+<![CDATA[            betan_t[k_t] := alfa_t;]]>
+</Line>
+<Line Number="66">
+<![CDATA[        END_IF;]]>
+</Line>
+<Line Number="67">
+<![CDATA[    END_FOR;]]>
+</Line>
+<Line Number="68">
+<![CDATA[END_FOR;]]>
+</Line>
+<Line Number="69">
+<![CDATA[]]>
+</Line>
+<Line Number="70">
+<![CDATA[beta_t := betan_t[0] + betan_t[1] + betan_t[2];]]>
+</Line>
+<Line Number="71">
+<![CDATA[]]>
+</Line>
+<Line Number="72">
+<![CDATA[IF beta_t > 0.0 THEN]]>
+</Line>
+<Line Number="73">
+<![CDATA[    z_t := (betan_t[2] - betan_t[0]) / beta_t;]]>
+</Line>
+<Line Number="74">
+<![CDATA[ELSE]]>
+</Line>
+<Line Number="75">
+<![CDATA[    z_t := 0.0;]]>
+</Line>
+<Line Number="76">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="77">
+<![CDATA[]]>
+</Line>
+<Line Number="78">
+<![CDATA[duk_t := Ku_t * Tm_t * z_t * g_t + duk_c + duk_ff_t;]]>
+</Line>
+<Line Number="79">
+<![CDATA[dumaxn_t := dumax_t * Tm_t;]]>
+</Line>
+<Line Number="80">
+<![CDATA[]]>
+</Line>
+<Line Number="81">
+<![CDATA[IF duk_t > dumaxn_t THEN]]>
+</Line>
+<Line Number="82">
+<![CDATA[    duk_t := dumaxn_t;]]>
+</Line>
+<Line Number="83">
+<![CDATA[ELSIF duk_t < -dumaxn_t THEN]]>
+</Line>
+<Line Number="84">
+<![CDATA[    duk_t := -dumaxn_t;]]>
+</Line>
+<Line Number="85">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="86">
+<![CDATA[]]>
+</Line>
+<Line Number="87">
+<![CDATA[IF sw_am_t THEN]]>
+</Line>
+<Line Number="88">
+<![CDATA[	FV_03 := uk1_t + duk_t;]]>
+</Line>
+<Line Number="89">
+<![CDATA[ELSE ]]>
+</Line>
+<Line Number="90">
+<![CDATA[	IF sw_st_t THEN]]>
+</Line>
+<Line Number="91">
+<![CDATA[		SP_t := TT_01;]]>
+</Line>
+<Line Number="92">
+<![CDATA[	END_IF;]]>
+</Line>
+<Line Number="93">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="94">
+<![CDATA[]]>
+</Line>
+<Line Number="95">
+<![CDATA[IF FV_03 > umax_t THEN]]>
+</Line>
+<Line Number="96">
+<![CDATA[    FV_03 := umax_t;]]>
+</Line>
+<Line Number="97">
+<![CDATA[ELSIF FV_03 < umin_t THEN]]>
+</Line>
+<Line Number="98">
+<![CDATA[    FV_03 := umin_t;]]>
+</Line>
+<Line Number="99">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="100">
+<![CDATA[]]>
+</Line>
+<Line Number="101">
+<![CDATA[yk1_t := TT_01;]]>
+</Line>
+<Line Number="102">
+<![CDATA[uk1_t := FV_03;]]>
+</Line>
+</STContent>
+</Routine>
+<Routine Name="GS_FT" Type="ST">
+<STContent>
+<Line Number="0">
+<![CDATA[IF sw_gs_f AND FV_02 < 30.0 THEN]]>
+</Line>
+<Line Number="1">
+<![CDATA[    gs_f := 0.24948;]]>
+</Line>
+<Line Number="2">
+<![CDATA[ELSIF sw_gs_f AND FV_02 >= 70.0 THEN]]>
+</Line>
+<Line Number="3">
+<![CDATA[    gs_f := 3.0423;]]>
+</Line>
+<Line Number="4">
+<![CDATA[ELSE]]>
+</Line>
+<Line Number="5">
+<![CDATA[    gs_f := 1.0;]]>
+</Line>
+<Line Number="6">
+<![CDATA[END_IF;]]>
+</Line>
+</STContent>
+</Routine>
+<Routine Name="MainRoutine" Type="RLL">
+<RLLContent>
+<Rung Number="0" Type="N">
+<Text>
+<![CDATA[XIC(sw_ci)JSR(CI,0);]]>
+</Text>
+</Rung>
+<Rung Number="1" Type="N">
+<Text>
+<![CDATA[XIC(START_m_01)OTE(M_01);]]>
+</Text>
+</Rung>
+<Rung Number="2" Type="N">
+<Text>
+<![CDATA[XIC(START_b_01)OTE(b_01);]]>
+</Text>
+</Rung>
+<Rung Number="3" Type="N">
+<Text>
+<![CDATA[XIC(START_b_02)OTE(b_02);]]>
+</Text>
+</Rung>
+<Rung Number="4" Type="N">
+<Text>
+<![CDATA[JSR(SEGURIDAD,0);]]>
+</Text>
+</Rung>
+<Rung Number="5" Type="N">
+<Text>
+<![CDATA[JSR(TEMPO_FLUJO,0)JSR(TEMPO_LEVEL,0)JSR(TEMPO_TEMP,0);]]>
+</Text>
+</Rung>
+</RLLContent>
+</Routine>
+<Routine Name="SEGURIDAD" Type="ST">
+<STContent>
+<Line Number="0">
+<![CDATA[IF LT_01 > 105 THEN]]>
+</Line>
+<Line Number="1">
+<![CDATA[	sw_seguridad:=1;]]>
+</Line>
+<Line Number="2">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="3">
+<![CDATA[]]>
+</Line>
+<Line Number="4">
+<![CDATA[IF START_b_02 THEN]]>
+</Line>
+<Line Number="5">
+<![CDATA[	START_m_01 := 1;]]>
+</Line>
+<Line Number="6">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="7">
+<![CDATA[]]>
+</Line>
+<Line Number="8">
+<![CDATA[IF LT_01 < 5 THEN]]>
+</Line>
+<Line Number="9">
+<![CDATA[	START_m_01 := 0;]]>
+</Line>
+<Line Number="10">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="11">
+<![CDATA[]]>
+</Line>
+<Line Number="12">
+<![CDATA[IF FT_01 < 5 THEN]]>
+</Line>
+<Line Number="13">
+<![CDATA[	START_b_01 := 0;]]>
+</Line>
+<Line Number="14">
+<![CDATA[ELSE]]>
+</Line>
+<Line Number="15">
+<![CDATA[	START_b_01 := 1;]]>
+</Line>
+<Line Number="16">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="17">
+<![CDATA[]]>
+</Line>
+<Line Number="18">
+<![CDATA[IF FV_03 > 0 THEN]]>
+</Line>
+<Line Number="19">
+<![CDATA[	START_b_02 := 1;]]>
+</Line>
+<Line Number="20">
+<![CDATA[ELSE ]]>
+</Line>
+<Line Number="21">
+<![CDATA[	START_b_02 := 0;]]>
+</Line>
+<Line Number="22">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="23">
+<![CDATA[]]>
+</Line>
+<Line Number="24">
+<![CDATA[IF sw_seguridad THEN]]>
+</Line>
+<Line Number="25">
+<![CDATA[	umin_f := 0;]]>
+</Line>
+<Line Number="26">
+<![CDATA[	umin_n := 0;]]>
+</Line>
+<Line Number="27">
+<![CDATA[	umin_t := 0;]]>
+</Line>
+<Line Number="28">
+<![CDATA[	sw_am_n := 0;]]>
+</Line>
+<Line Number="29">
+<![CDATA[	sw_am_t := 0;]]>
+</Line>
+<Line Number="30">
+<![CDATA[	sw_am_f := 0;]]>
+</Line>
+<Line Number="31">
+<![CDATA[	START_m_01 := 0;]]>
+</Line>
+<Line Number="32">
+<![CDATA[	START_b_02 := 0;]]>
+</Line>
+<Line Number="33">
+<![CDATA[	IF FV_01 - 0.1 > 0 THEN]]>
+</Line>
+<Line Number="34">
+<![CDATA[		FV_01 := FV_01 - 0.1;]]>
+</Line>
+<Line Number="35">
+<![CDATA[	ELSE]]>
+</Line>
+<Line Number="36">
+<![CDATA[		FV_01 := 0;]]>
+</Line>
+<Line Number="37">
+<![CDATA[	END_IF;]]>
+</Line>
+<Line Number="38">
+<![CDATA[	IF FV_03 - 0.1 > 0 THEN]]>
+</Line>
+<Line Number="39">
+<![CDATA[		FV_03 := FV_03 - 0.1;]]>
+</Line>
+<Line Number="40">
+<![CDATA[	ELSE ]]>
+</Line>
+<Line Number="41">
+<![CDATA[		FV_03 := 0;]]>
+</Line>
+<Line Number="42">
+<![CDATA[	END_IF;]]>
+</Line>
+<Line Number="43">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="44">
+<![CDATA[]]>
+</Line>
+<Line Number="45">
+<![CDATA[IF sw_parada THEN]]>
+</Line>
+<Line Number="46">
+<![CDATA[	umin_f := 0;]]>
+</Line>
+<Line Number="47">
+<![CDATA[	umin_n := 0;]]>
+</Line>
+<Line Number="48">
+<![CDATA[	umin_t := 0;]]>
+</Line>
+<Line Number="49">
+<![CDATA[	sw_am_n :=0;]]>
+</Line>
+<Line Number="50">
+<![CDATA[	sw_am_f := 0;]]>
+</Line>
+<Line Number="51">
+<![CDATA[	sw_am_t := 0;]]>
+</Line>
+<Line Number="52">
+<![CDATA[	START_m_01 := 0;]]>
+</Line>
+<Line Number="53">
+<![CDATA[	START_b_02 := 0;]]>
+</Line>
+<Line Number="54">
+<![CDATA[	IF FV_01 - 0.1 > 0 THEN]]>
+</Line>
+<Line Number="55">
+<![CDATA[		FV_01 := FV_01 - 0.1;]]>
+</Line>
+<Line Number="56">
+<![CDATA[	ELSE ]]>
+</Line>
+<Line Number="57">
+<![CDATA[		FV_01 := 0;]]>
+</Line>
+<Line Number="58">
+<![CDATA[	END_IF;]]>
+</Line>
+<Line Number="59">
+<![CDATA[	IF FV_03 - 0.1 > 0 THEN]]>
+</Line>
+<Line Number="60">
+<![CDATA[		FV_03 := FV_03 - 0.1;]]>
+</Line>
+<Line Number="61">
+<![CDATA[	ELSE]]>
+</Line>
+<Line Number="62">
+<![CDATA[		FV_03 := 0;]]>
+</Line>
+<Line Number="63">
+<![CDATA[	END_IF;]]>
+</Line>
+<Line Number="64">
+<![CDATA[	IF LT_01 > 0 THEN]]>
+</Line>
+<Line Number="65">
+<![CDATA[		sw_am_f := 1;]]>
+</Line>
+<Line Number="66">
+<![CDATA[		SP_f :=100;]]>
+</Line>
+<Line Number="67">
+<![CDATA[	ELSE ]]>
+</Line>
+<Line Number="68">
+<![CDATA[		sw_am_f := 0;]]>
+</Line>
+<Line Number="69">
+<![CDATA[		IF FV_02 - 0.1 > 0 THEN]]>
+</Line>
+<Line Number="70">
+<![CDATA[			FV_02 := FV_02 - 0.1;]]>
+</Line>
+<Line Number="71">
+<![CDATA[		ELSE]]>
+</Line>
+<Line Number="72">
+<![CDATA[			FV_02 := 0;]]>
+</Line>
+<Line Number="73">
+<![CDATA[		END_IF;]]>
+</Line>
+<Line Number="74">
+<![CDATA[	END_IF;]]>
+</Line>
+<Line Number="75">
+<![CDATA[END_IF;]]>
+</Line>
+</STContent>
+</Routine>
+<Routine Name="TEMPO_FLUJO" Type="ST">
+<STContent>
+<Line Number="0">
+<![CDATA[Tm_Pedido_f := Tm_HMI_f - (Tm_HMI_f MOD Tm_ms);]]>
+</Line>
+<Line Number="1">
+<![CDATA[IF Tm_Pedido_f < Tm_ms THEN]]>
+</Line>
+<Line Number="2">
+<![CDATA[    Tm_Pedido_f := Tm_ms;]]>
+</Line>
+<Line Number="3">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="4">
+<![CDATA[]]>
+</Line>
+<Line Number="5">
+<![CDATA[IF S:FS THEN]]>
+</Line>
+<Line Number="6">
+<![CDATA[    Tm_Activo_ms_f := Tm_Pedido_f;]]>
+</Line>
+<Line Number="7">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="8">
+<![CDATA[]]>
+</Line>
+<Line Number="9">
+<![CDATA[Timer_Muestreo_f.PRE := Tm_Activo_ms_f - 50;]]>
+</Line>
+<Line Number="10">
+<![CDATA[Timer_Muestreo_f.TimerEnable := 1;]]>
+</Line>
+<Line Number="11">
+<![CDATA[Timer_Muestreo_f.Reset := S:FS;]]>
+</Line>
+<Line Number="12">
+<![CDATA[TONR(Timer_Muestreo_f);]]>
+</Line>
+<Line Number="13">
+<![CDATA[]]>
+</Line>
+<Line Number="14">
+<![CDATA[Pulso_Muestreo_f := Timer_Muestreo_f.DN;]]>
+</Line>
+<Line Number="15">
+<![CDATA[]]>
+</Line>
+<Line Number="16">
+<![CDATA[IF Pulso_Muestreo_f THEN]]>
+</Line>
+<Line Number="17">
+<![CDATA[    Tm_f := Tm_Activo_ms_f / 1000.0;]]>
+</Line>
+<Line Number="18">
+<![CDATA[	// Calcular con el Ts del intervalo que acaba de cumplirse]]>
+</Line>
+<Line Number="19">
+<![CDATA[    JSR(GS_FT, 0);]]>
+</Line>
+<Line Number="20">
+<![CDATA[	JSR(FLC_FT_01, 0);]]>
+</Line>
+<Line Number="21">
+<![CDATA[]]>
+</Line>
+<Line Number="22">
+<![CDATA[    Tm_Activo_ms_f := Tm_Pedido_f;]]>
+</Line>
+<Line Number="23">
+<![CDATA[    Timer_Muestreo_f.PRE := Tm_Activo_ms_f - 50;]]>
+</Line>
+<Line Number="24">
+<![CDATA[]]>
+</Line>
+<Line Number="25">
+<![CDATA[    Timer_Muestreo_f.Reset := 1;]]>
+</Line>
+<Line Number="26">
+<![CDATA[    TONR(Timer_Muestreo_f);]]>
+</Line>
+<Line Number="27">
+<![CDATA[    Timer_Muestreo_f.Reset := 0;]]>
+</Line>
+<Line Number="28">
+<![CDATA[END_IF;]]>
+</Line>
+</STContent>
+</Routine>
+<Routine Name="TEMPO_LEVEL" Type="ST">
+<STContent>
+<Line Number="0">
+<![CDATA[IF sw_filtro_n THEN]]>
+</Line>
+<Line Number="1">
+<![CDATA[    yk_n := yk_n + (LT_01 - yk_n) * Tm_ms / (1000.0 * tau_filtro_n + Tm_ms);]]>
+</Line>
+<Line Number="2">
+<![CDATA[ELSE]]>
+</Line>
+<Line Number="3">
+<![CDATA[    yk_n := LT_01;]]>
+</Line>
+<Line Number="4">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="5">
+<![CDATA[]]>
+</Line>
+<Line Number="6">
+<![CDATA[Tm_Pedido := Tm_HMI - (Tm_HMI MOD Tm_ms);]]>
+</Line>
+<Line Number="7">
+<![CDATA[IF Tm_Pedido < Tm_ms THEN]]>
+</Line>
+<Line Number="8">
+<![CDATA[    Tm_Pedido := Tm_ms;]]>
+</Line>
+<Line Number="9">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="10">
+<![CDATA[]]>
+</Line>
+<Line Number="11">
+<![CDATA[IF S:FS THEN]]>
+</Line>
+<Line Number="12">
+<![CDATA[    Tm_Activo_ms := Tm_Pedido;]]>
+</Line>
+<Line Number="13">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="14">
+<![CDATA[]]>
+</Line>
+<Line Number="15">
+<![CDATA[Timer_Muestreo.PRE := Tm_Activo_ms - 50;]]>
+</Line>
+<Line Number="16">
+<![CDATA[Timer_Muestreo.TimerEnable := 1;]]>
+</Line>
+<Line Number="17">
+<![CDATA[Timer_Muestreo.Reset := S:FS;]]>
+</Line>
+<Line Number="18">
+<![CDATA[TONR(Timer_Muestreo);]]>
+</Line>
+<Line Number="19">
+<![CDATA[]]>
+</Line>
+<Line Number="20">
+<![CDATA[Pulso_Muestreo := Timer_Muestreo.DN;]]>
+</Line>
+<Line Number="21">
+<![CDATA[]]>
+</Line>
+<Line Number="22">
+<![CDATA[IF Pulso_Muestreo THEN]]>
+</Line>
+<Line Number="23">
+<![CDATA[    Tm_n := Tm_Activo_ms / 1000.0;]]>
+</Line>
+<Line Number="24">
+<![CDATA[	JSR(FF_LT, 0);]]>
+</Line>
+<Line Number="25">
+<![CDATA[    JSR(FLC_LT_01, 0);]]>
+</Line>
+<Line Number="26">
+<![CDATA[]]>
+</Line>
+<Line Number="27">
+<![CDATA[    Tm_Activo_ms := Tm_Pedido;]]>
+</Line>
+<Line Number="28">
+<![CDATA[    Timer_Muestreo.PRE := Tm_Activo_ms - 50;]]>
+</Line>
+<Line Number="29">
+<![CDATA[]]>
+</Line>
+<Line Number="30">
+<![CDATA[    Timer_Muestreo.Reset := 1;]]>
+</Line>
+<Line Number="31">
+<![CDATA[    TONR(Timer_Muestreo);]]>
+</Line>
+<Line Number="32">
+<![CDATA[    Timer_Muestreo.Reset := 0;]]>
+</Line>
+<Line Number="33">
+<![CDATA[END_IF;]]>
+</Line>
+</STContent>
+</Routine>
+<Routine Name="TEMPO_TEMP" Type="ST">
+<STContent>
+<Line Number="0">
+<![CDATA[Tm_Pedido_t := Tm_HMI_t - (Tm_HMI_t MOD Tm_ms);]]>
+</Line>
+<Line Number="1">
+<![CDATA[IF Tm_Pedido_t < Tm_ms THEN]]>
+</Line>
+<Line Number="2">
+<![CDATA[    Tm_Pedido_t := Tm_ms;]]>
+</Line>
+<Line Number="3">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="4">
+<![CDATA[]]>
+</Line>
+<Line Number="5">
+<![CDATA[IF S:FS THEN]]>
+</Line>
+<Line Number="6">
+<![CDATA[    Tm_Activo_ms_t := Tm_Pedido_t;]]>
+</Line>
+<Line Number="7">
+<![CDATA[END_IF;]]>
+</Line>
+<Line Number="8">
+<![CDATA[]]>
+</Line>
+<Line Number="9">
+<![CDATA[Timer_Muestreo_t.PRE := Tm_Activo_ms_t - 50;]]>
+</Line>
+<Line Number="10">
+<![CDATA[Timer_Muestreo_t.TimerEnable := 1;]]>
+</Line>
+<Line Number="11">
+<![CDATA[Timer_Muestreo_t.Reset := S:FS;]]>
+</Line>
+<Line Number="12">
+<![CDATA[TONR(Timer_Muestreo_t);]]>
+</Line>
+<Line Number="13">
+<![CDATA[]]>
+</Line>
+<Line Number="14">
+<![CDATA[Pulso_Muestreo_t := Timer_Muestreo_t.DN;]]>
+</Line>
+<Line Number="15">
+<![CDATA[]]>
+</Line>
+<Line Number="16">
+<![CDATA[IF Pulso_Muestreo_t THEN]]>
+</Line>
+<Line Number="17">
+<![CDATA[    Tm_t := Tm_Activo_ms_t / 1000.0;]]>
+</Line>
+<Line Number="18">
+<![CDATA[	// Calcular con el Ts del intervalo que acaba de cumplirse]]>
+</Line>
+<Line Number="19">
+<![CDATA[    JSR(FF_TT, 0);]]>
+</Line>
+<Line Number="20">
+<![CDATA[	JSR(FLC_LT_TT, 0); //Compensación]]>
+</Line>
+<Line Number="21">
+<![CDATA[	JSR(FLC_TT_01, 0);]]>
+</Line>
+<Line Number="22">
+<![CDATA[]]>
+</Line>
+<Line Number="23">
+<![CDATA[    Tm_Activo_ms_t := Tm_Pedido_t;]]>
+</Line>
+<Line Number="24">
+<![CDATA[    Timer_Muestreo_t.PRE := Tm_Activo_ms_t - 50;]]>
+</Line>
+<Line Number="25">
+<![CDATA[]]>
+</Line>
+<Line Number="26">
+<![CDATA[    Timer_Muestreo_t.Reset := 1;]]>
+</Line>
+<Line Number="27">
+<![CDATA[    TONR(Timer_Muestreo_t);]]>
+</Line>
+<Line Number="28">
+<![CDATA[    Timer_Muestreo_t.Reset := 0;]]>
+</Line>
+<Line Number="29">
+<![CDATA[END_IF;]]>
+</Line>
+</STContent>
+</Routine>
+</Routines>
+</Program>
+</Programs>
+</Controller>
+</RSLogix5000Content>

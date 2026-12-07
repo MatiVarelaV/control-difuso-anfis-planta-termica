@@ -1,0 +1,48 @@
+[System]
+Name='anfis_nivel_entrada'
+Type='sugeno'
+Version=2.0
+NumInputs=1
+NumOutputs=1
+NumRules=8
+AndMethod='prod'
+OrMethod='probor'
+ImpMethod='prod'
+AggMethod='sum'
+DefuzzMethod='wtaver'
+
+[Input1]
+Name='FV01_km1'
+Range=[0 100]
+NumMFs=8
+MF1='A1':'gaussmf',[7.17970528970697 0.0199365409445216]
+MF2='A2':'gaussmf',[4.66332240829466 12.9983324511676]
+MF3='A3':'gaussmf',[2.03008854449504 17.4982919320311]
+MF4='A4':'gaussmf',[2.56030323463135 20.8501604992421]
+MF5='A5':'gaussmf',[3.15531694930751 26.0084182234932]
+MF6='A6':'gaussmf',[3.83989717150148 31.9699788217317]
+MF7='A7':'gaussmf',[5.51440143279216 40.0053542594587]
+MF8='A8':'gaussmf',[6.60317282652428 52.0010698909154]
+
+[Output1]
+Name='entrada'
+Range=[-21.5486367927296 74.1751100542359]
+NumMFs=8
+MF1='c1':'constant',[-0.329654235245418]
+MF2='c2':'constant',[-1.61524126927944]
+MF3='c3':'constant',[9.05381194224031]
+MF4='c4':'constant',[27.9456374699182]
+MF5='c5':'constant',[32.2293738384845]
+MF6='c6':'constant',[42.1286948057284]
+MF7='c7':'constant',[50.4968965115855]
+MF8='c8':'constant',[61.8489305250946]
+
+[Rules]
+1, 1 (1) : 1
+2, 2 (1) : 1
+3, 3 (1) : 1
+4, 4 (1) : 1
+5, 5 (1) : 1
+6, 6 (1) : 1
+7, 7 (1) : 1
+8, 8 (1) : 1
